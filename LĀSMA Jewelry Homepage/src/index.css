@@ -1,0 +1,133 @@
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,ital,wght@6..96,400;6..96,500;6..96,600&family=Inter:wght@400;500&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #fdfcfa;
+  --color-sage: #d8dfd5;
+  --color-olive: #c1c0a5;
+  --color-moss: #6d6b38;
+  --color-charcoal: #23241e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: #fdfcfa;
+    color: #23241e;
+    font-family: "Inter", sans-serif;
+  }
+
+  ::selection {
+    background: #6d6b38;
+    color: #fdfcfa;
+  }
+
+  a,
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .wordmark,
+  .display-title,
+  .editorial-title {
+    font-family: "Bodoni Moda", serif;
+    font-weight: 400;
+  }
+
+  .wordmark {
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .display-title {
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+  }
+
+  .display-title em,
+  .editorial-title em {
+    font-weight: 400;
+    text-transform: none;
+  }
+
+  .editorial-title {
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+  }
+
+  .nav-label,
+  .eyebrow,
+  .body-copy {
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.28em;
+  }
+
+  .body-copy {
+    letter-spacing: 0.11em;
+    line-height: 1.85;
+  }
+
+  .solid-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    background: #6d6b38;
+    color: #fdfcfa;
+    padding: 1.05rem 1.5rem;
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition:
+      background 250ms ease,
+      gap 250ms ease;
+  }
+
+  .solid-button:hover {
+    gap: 1.75rem;
+    background: #59582e;
+  }
+}
+
+.grain {
+  opacity: 0.24;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 700px;
+  }
+
+  .wordmark {
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
